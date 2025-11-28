@@ -294,23 +294,41 @@ public class PatientService {
         dto.setFullName(patient.getFullName());
         dto.setAge(patient.getAge());
 
-        // Decrypt sensitive fields
-        try {
-            if (patient.getPhoneEncrypted() != null) {
+        // Decrypt sensitive fields - handle each field individually to prevent one failure from affecting others
+        if (patient.getPhoneEncrypted() != null) {
+            try {
                 dto.setPhone(encryptionService.decrypt(patient.getPhoneEncrypted()));
+            } catch (Exception e) {
+                log.warn("Failed to decrypt phone for UHID: {} - {}", patient.getUhid(), e.getMessage());
+                dto.setPhone(null); // Set to null if decryption fails
             }
-            if (patient.getEmailEncrypted() != null) {
+        }
+
+        if (patient.getEmailEncrypted() != null) {
+            try {
                 dto.setEmail(encryptionService.decrypt(patient.getEmailEncrypted()));
+            } catch (Exception e) {
+                log.warn("Failed to decrypt email for UHID: {} - {}", patient.getUhid(), e.getMessage());
+                dto.setEmail(null);
             }
-            if (patient.getAddressEncrypted() != null) {
+        }
+
+        if (patient.getAddressEncrypted() != null) {
+            try {
                 dto.setAddress(encryptionService.decrypt(patient.getAddressEncrypted()));
+            } catch (Exception e) {
+                log.warn("Failed to decrypt address for UHID: {} - {}", patient.getUhid(), e.getMessage());
+                dto.setAddress(null);
             }
-            if (patient.getAadharNumberEncrypted() != null) {
+        }
+
+        if (patient.getAadharNumberEncrypted() != null) {
+            try {
                 dto.setAadharNumber(encryptionService.decrypt(patient.getAadharNumberEncrypted()));
+            } catch (Exception e) {
+                log.warn("Failed to decrypt aadhar for UHID: {} - {}", patient.getUhid(), e.getMessage());
+                dto.setAadharNumber(null);
             }
-        } catch (Exception e) {
-            log.error("Error decrypting patient data for UHID: {}", patient.getUhid(), e);
-            // Return DTO with null encrypted fields rather than failing
         }
 
         return dto;
