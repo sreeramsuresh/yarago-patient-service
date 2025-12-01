@@ -11,9 +11,9 @@ spring:
     date-format: yyyy-MM-dd
 
   datasource:
-    url: jdbc:postgresql://172.31.6.241:5432/yarago_patient_db
+    url: jdbc:postgresql://13.204.19.175:5432/yarago_patient_db
     username: yaragodevusr
-    password: shdevusr1
+    password: yaragodevusrzdsrfgser456drgsdf
     driver-class-name: org.postgresql.Driver
     hikari:
       maximum-pool-size: 10
@@ -41,7 +41,7 @@ spring:
 
   data:
     redis:
-      host: 172.31.6.241
+      host: 13.204.19.175
       port: 6379
       password:
       timeout: 2000ms
